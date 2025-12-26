@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Third Practice</title>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f4;
+        padding: 50px;
+        margin: 0;
+      }
+      #root {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+      }
+      .container {
+        text-align: center;
+        background: white;
+        padding: 30px 40px;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      }
+      .value-display {
+        font-size: 28px;
+        margin-bottom: 30px;
+      }
+      .button-group {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+      }
+      .btn {
+        padding: 12px 24px;
+        font-size: 18px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: 0.3s ease-in-out;
+      }
+      .btn.increase {
+        background-color: #4CAF50;
+        color: white;
+      }
+      .btn.increase:hover {
+        background-color: #45a049;
+      }
+      .btn.decrease {
+        background-color: #f44336;
+        color: white;
+      }
+      .btn.decrease:hover {
+        background-color: #da190b;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Root div where the React app will be rendered -->
+    <div id="root"></div>
+
+    <script type="text/babel">
+      // counter app with Increase and Decrease buttons
+      function MyApp() {
+        // useState hook store and update the current value of the counter
+        const [number, setNumber] = React.useState(0);
+
+        return (
+          <div className="container">
+            <div className="value-display">Value is {number}</div>
+
+            <div className="button-group">
+              <button className="btn increase" onClick={() => setNumber(number + 1)}>
+                Increase
+              </button>
+              <button className="btn decrease" onClick={() => setNumber(number - 1)}>
+                Decrease
+              </button>
+            </div>
+          </div>
+        );
+      }
+
+      // Get the root container from the HTML
+      const container = document.getElementById('root');
+      // Create a React root and render the MyApp component
+      // ReactDOM.createRoot allows React 18 to efficiently manage UI updates
+      const root = ReactDOM.createRoot(container);
+      root.render(<MyApp />);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Third Practice</title>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script> 
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+    <!-- Root div where React will render the app -->
+    <div id="root"></div>
+
+    <script type="text/babel">
+        // MyCalculator component performs basic arithmetic operations
+        function MyCalculator(){
+            // useState hooks store input values and result
+            const [number1, setNumber1] = React.useState(0);
+            const [number2, setNumber2] = React.useState(0);
+            const [result, setResult] = React.useState(0);
+
+            // Function called when a button is pressed
+            // Determines which operation to perform based on button clicked
+            const buttonPressed = (calc) => {
+                if (calc === '+') setResult(Number(number1) + Number(number2));
+                else if (calc === '-') setResult(Number(number1) - Number(number2));
+                else if (calc === '*') setResult(Number(number1) * Number(number2));
+                else if (calc === '/') setResult(Number(number1) / Number(number2));
+            }
+
+            return (
+                <div style={{border: "1px solid gray", padding: "20px", width: "300px", margin: "auto", borderRadius: "10px"}}>
+                    <h2>My Calculator</h2>
+
+                    <p>
+                        Number 1:  
+                        <input 
+                            type="number" 
+                            value={number1} 
+                            onChange={(e) => setNumber1(e.target.value)} 
+                            style={{textAlign:'right'}} 
+                        />
+                    </p>
+
+                    <p>
+                        Number 2: 
+                        <input 
+                            type="number" 
+                            value={number2} 
+                            onChange={(e) => setNumber2(e.target.value)} 
+                            style={{textAlign:'right'}} 
+                        />
+                    </p>
+
+                    <p>
+                        <button onClick={() => buttonPressed('+')}>+</button>
+                        <button onClick={() => buttonPressed('-')}>-</button>
+                        <button onClick={() => buttonPressed('*')}>*</button>
+                        <button onClick={() => buttonPressed('/')}>/</button>
+                    </p>
+
+                    <p>
+                        Result : 
+                        <input value={result} style={{textAlign:'right'}} readOnly />
+                    </p>
+                </div>
+            );
+        }
+
+        // MyApp component: main component that includes the calculator
+        function MyApp() {
+            return (
+                <div>
+                    <h1 style={{textAlign: "center"}}>React Demo</h1>
+                    <MyCalculator /> {/* Rendering the calculator component */}
+                </div>
+            );
+        }
+
+        // Get root container from HTML and render the MyApp component
+        const container = document.getElementById("root");
+        const root = ReactDOM.createRoot(container);
+        root.render(<MyApp />);
+    </script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practice 5</title>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script> 
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f9f9f9;
+        text-align: center;
+      }
+      h1 {
+        color: #333;
+      }
+      .person {
+        display: inline-block;
+        margin: 15px;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        background: white;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        width: 160px;
+      }
+      .person img {
+        border-radius: 50%;
+        width: 100px;
+        height: 100px;
+        object-fit: cover;
+      }
+      .person p {
+        margin-top: 10px;
+        font-weight: bold;
+      }
+</style>
+<body>
+    <!-- Root div where React will render the app -->
+    <div id="root"></div>
+    
+    <script type="text/babel">
+      // Person component displays an individual person's photo and name
+      // Receives a 'person' object as a prop
+      function Person({ person }) {
+        return (
+          <div className="person">
+            <img src={person.image} alt={person.name} />
+            <p>{person.name}</p>
+          </div>
+        );
+      }
+
+      // App component main component that renders a list of persons
+      function App() {
+        // Array of person objects, each with a name and image URL
+        const persons = [
+          {
+            name: "Kirsi Kernel",
+            image: "https://randomuser.me/api/portraits/women/31.jpg"
+          },
+          {
+            name: "Matti Mainio",
+            image: "https://randomuser.me/api/portraits/men/1.jpg"
+          },
+          {
+            name: "Matti Merkusson",
+            image: "https://randomuser.me/api/portraits/men/2.jpg"
+          }
+        ];
+
+        return (
+          <div>
+            <h1>Persons</h1>
+            {/* Map through persons array and render a Person component for each object */}
+            {persons.map((person, index) => (
+              <Person key={index} person={person} />
+            ))}
+          </div>
+        );
+      }
+
+      // Get root container and render the App component
+      const root = ReactDOM.createRoot(document.getElementById("root"));
+      root.render(<App />);
+    </script>
+</body>
+</html>

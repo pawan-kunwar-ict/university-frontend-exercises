@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>First Practice</title>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  </head>
+  <body>
+    <!-- Root div where our React app will be displayed -->
+    <div id="root"></div>
+
+    <script type="text/babel">
+      // Movie component: displays the movie title, theater, and time
+      function Movie({ title, theater, time }) {
+        return (
+          <div
+            style={{
+              width: "250px",
+              padding: "15px",
+              margin: "15px auto",
+              textAlign: "center",
+              borderRadius: "20px",
+              backgroundColor: "orangered",
+              fontFamily: "Arial, sans-serif",
+              color: "black",
+              fontWeight: "500",
+              boxShadow: "8px 8px 10px red",
+            }}
+          >
+            <p style={{ margin: "5px 0", fontWeight: "bold" }}> {title}</p>
+            <p style={{ margin: "5px 0" }}>{theater}</p>
+            <p style={{ margin: "5px 0" }}>{time}</p>
+          </div>
+        );
+      }
+
+      // MyApp component: main component that renders the list of movies
+      function MyApp() {
+        return (
+          <>
+            <h1>My Movies</h1>
+            {/* Rendering individual Movie components with props */}
+            <Movie title="Terminator" theater="Tennisplasti 1" time="18:00" />
+            <Movie title="Joker" theater="Sokos" time="15:30" />
+            <Movie title="The Conjuring" theater="Sokos" time="20:30" />
+          </>
+        );
+      }
+
+      // Get the root container from the HTML
+      const container = document.getElementById('root');
+      // Create a React root and render the MyApp component
+      const root = ReactDOM.createRoot(container);
+      root.render(<MyApp />);
+    </script>
+  </body>
+</html>

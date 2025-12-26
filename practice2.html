@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Second Practice</title>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script> 
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  </head>
+  <body>
+    <!-- Root div where React will render the app -->
+    <div id="root"></div>
+
+    <script type="text/babel">
+      // MyApp component: main component of the app
+      function MyApp() {
+        // Array of names that we want to display in a list
+        const names = ["Pekka", "Liisa", "Kirsi", "Kari"];
+        
+        return (
+          <ul>
+            {
+              // Use map() to create a <li> element for each name in the array
+              names.map((name, index) => {
+                return <li key={index}>{name}</li>  // key is added to help React track elements efficiently
+              })
+            }
+          </ul>
+        );
+      }
+
+      // Get the root container from the HTML
+      const container = document.getElementById('root');
+      // Create a React root and render the MyApp component
+      // ReactDOM.createRoot allows React 18 to efficiently manage updates
+      const root = ReactDOM.createRoot(container);
+      root.render(<MyApp />);
+    </script>
+  </body>
+</html>
